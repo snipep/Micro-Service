@@ -17,7 +17,7 @@ func (e *Emitter) setup() error {
 	}
 
 	defer channel.Close()
-	
+
 	return declareExchange(channel)
 }
 
@@ -36,7 +36,7 @@ func (e *Emitter) Push(event string, severity string) error {
 		false,
 		amqp.Publishing{
 			ContentType: "text/plain",
-			Body: []byte(event),
+			Body:        []byte(event),
 		},
 	)
 	if err != nil {
@@ -52,7 +52,7 @@ func NewEventEmitter(conn *amqp.Connection) (Emitter, error) {
 	}
 
 	err := emitter.setup()
-	if err != nil{
+	if err != nil {
 		return Emitter{}, err
 	}
 	return emitter, nil

@@ -1,7 +1,12 @@
-FROM alpine:latest
+FROM golang:1.26-alpine AS builder
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/authApp ./cmd/api
 
-RUN mkdir /app
-
-COPY authApp /app
-
-CMD ["/app/authApp"]  
+FROM alpine:3.23
+RUN apk add --no-cache ca-certificates && adduser -S app
+COPY --from=builder /out/authApp /app/authApp
+USER app
+CMD ["/app/authApp"]

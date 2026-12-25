@@ -10,16 +10,16 @@ import (
 )
 
 type Consumer struct {
-	conn      	*amqp.Connection
-	queueName 	string
+	conn      *amqp.Connection
+	queueName string
 }
 
 func NewConsumer(conn *amqp.Connection) (Consumer, error) {
-	consumer := Consumer {
+	consumer := Consumer{
 		conn: conn,
 	}
 
-	err:= consumer.setup()
+	err := consumer.setup()
 	if err != nil {
 		return Consumer{}, err
 	}
@@ -37,13 +37,13 @@ func (consumer *Consumer) setup() error {
 }
 
 type Payload struct {
-	Name 	string		`json:"name"`
-	Data 	string		`json:"data"`
+	Name string `json:"name"`
+	Data string `json:"data"`
 }
 
 func (consumer *Consumer) Listen(topics []string) error {
 	ch, err := consumer.conn.Channel()
-	if err != nil{
+	if err != nil {
 		return err
 	}
 	defer ch.Close()
@@ -73,7 +73,7 @@ func (consumer *Consumer) Listen(topics []string) error {
 	}
 
 	forever := make(chan bool)
-	go func(){
+	go func() {
 		for d := range messages {
 			var payload Payload
 			_ = json.Unmarshal(d.Body, &payload)
@@ -97,16 +97,15 @@ func (consumer *Consumer) handlePayload(payload Payload) {
 		}
 	case "auth":
 		// authenticate
-	
+
 	default:
 		err := logEvent(payload)
 		if err != nil {
 			fmt.Println(err)
-		}	
+		}
 	}
 	panic("unimplemenlted")
 }
-
 
 func logEvent(entry Payload) error {
 	jsonData, _ := json.MarshalIndent(entry, "", "\t")
@@ -131,5 +130,5 @@ func logEvent(entry Payload) error {
 	if response.StatusCode != http.StatusAccepted {
 		return err
 	}
-	return nil 
+	return nil
 }

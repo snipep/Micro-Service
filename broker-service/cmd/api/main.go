@@ -34,7 +34,7 @@ func main() {
 
 	// define http server
 	srv := &http.Server{
-		Addr: fmt.Sprintf(":%s", webPort),
+		Addr:    fmt.Sprintf(":%s", webPort),
 		Handler: app.routes(),
 	}
 
@@ -45,7 +45,6 @@ func main() {
 	}
 }
 
-
 func connect() (*amqp.Connection, error) {
 	var counts int64
 	var backOff = 1 * time.Second
@@ -53,7 +52,7 @@ func connect() (*amqp.Connection, error) {
 
 	//don't continue until rabbit is ready
 	for {
-		c, err := amqp.Dial("amqp://guest:guest@rabbitmq")
+		c, err := amqp.Dial(os.Getenv("RABBITMQ_URL"))
 		if err != nil {
 			fmt.Println("RabbitMQ not ready, retrying...")
 			counts++

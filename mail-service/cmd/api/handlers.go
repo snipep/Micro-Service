@@ -5,9 +5,9 @@ import (
 )
 
 func (app *Config) SendMail(w http.ResponseWriter, r *http.Request) {
-	type mailMessage struct{
-		From 	string `json:"from"`
-		To 		string `json:"to"`
+	type mailMessage struct {
+		From    string `json:"from"`
+		To      string `json:"to"`
 		Subject string `json:"subject"`
 		Message string `json:"message"`
 	}
@@ -21,10 +21,10 @@ func (app *Config) SendMail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	msg := Message{
-		From: requestPayload.From,
-		To: requestPayload.To,
+		From:    requestPayload.From,
+		To:      requestPayload.To,
 		Subject: requestPayload.Subject,
-		Data: requestPayload.Message,
+		Data:    requestPayload.Message,
 	}
 
 	err = app.Mailer.SendSMTPMessage(msg)
@@ -34,10 +34,10 @@ func (app *Config) SendMail(w http.ResponseWriter, r *http.Request) {
 	}
 
 	payload := jsonResponse{
-		Error: false,
+		Error:   false,
 		Message: "sent to " + requestPayload.To,
 	}
 
 	app.writeJSON(w, http.StatusAccepted, payload)
-		
+
 }

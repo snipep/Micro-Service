@@ -12,7 +12,7 @@ import (
 // Authenticate handles the authentication of a user
 func (app *Config) Authenticate(w http.ResponseWriter, r *http.Request) {
 	var requestPayload struct {
-		Email string `json:"email"`
+		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
 
@@ -52,15 +52,14 @@ func (app *Config) Authenticate(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// return a success message
-	payload := jsonResponse {
-		Error: false,
+	payload := jsonResponse{
+		Error:   false,
 		Message: fmt.Sprintf("Logged in user %s", user.Email),
-		Data: user,
+		Data:    user,
 	}
 
 	app.writeJSON(w, http.StatusAccepted, payload)
 }
-
 
 // logRequest logs a request to the logger service
 func (app *Config) logRequest(name, data string) error {
@@ -92,4 +91,3 @@ func (app *Config) logRequest(name, data string) error {
 
 	return nil
 }
-

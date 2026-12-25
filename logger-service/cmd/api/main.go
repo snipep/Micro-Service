@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/rpc"
+	"os"
 	"time"
 
 	"github.com/snipep/logger-service/data"
@@ -58,7 +59,7 @@ func main() {
 	go app.rpcListen()
 
 	go app.gRPCListen()
-	
+
 	// start web server
 	log.Println("Starting service on port :", webPort)
 	srv := &http.Server{
@@ -107,8 +108,8 @@ func connectToMongo() (*mongo.Client, error) {
 	// create connection options
 	clientOptions := options.Client().ApplyURI(mongoURL)
 	clientOptions.SetAuth(options.Credential{
-		Username: "admin",
-		Password: "password",
+		Username: os.Getenv("MONGO_USERNAME"),
+		Password: os.Getenv("MONGO_PASSWORD"),
 	})
 
 	// connect
@@ -122,7 +123,3 @@ func connectToMongo() (*mongo.Client, error) {
 
 	return c, nil
 }
-
-
-
-

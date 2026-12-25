@@ -24,12 +24,12 @@ type Mail struct {
 
 // Message represents a mail message to be sent.
 type Message struct {
-	From        string   // From address of mail message.
-	FromName    string   // From name of mail message.
-	To          string   // To address of mail message.
-	Subject     string   // Subject of mail message.
-	Attachments []string // Attachments of mail message.
-	Data        any      // Data to be used in mail message template.
+	From        string         // From address of mail message.
+	FromName    string         // From name of mail message.
+	To          string         // To address of mail message.
+	Subject     string         // Subject of mail message.
+	Attachments []string       // Attachments of mail message.
+	Data        any            // Data to be used in mail message template.
 	DataMap     map[string]any // Data map to be used in mail message template.
 }
 
@@ -122,9 +122,9 @@ func (m *Mail) buildHTMLMessage(msg Message) (string, error) {
 
 // inlineCSS inlines CSS styles in an HTML mail message.
 func (m *Mail) inlineCSS(s string) (string, error) {
-	options := premailer.Options {
-		RemoveClasses: false, 
-		CssToAttributes: false, 
+	options := premailer.Options{
+		RemoveClasses:     false,
+		CssToAttributes:   false,
 		KeepBangImportant: true,
 	}
 
@@ -134,7 +134,7 @@ func (m *Mail) inlineCSS(s string) (string, error) {
 	}
 
 	html, err := prem.Transform()
-	if err !=nil {
+	if err != nil {
 		return "", nil
 	}
 

@@ -1,0 +1,4 @@
+*App
+*.exe
+.DS_Store
+.env

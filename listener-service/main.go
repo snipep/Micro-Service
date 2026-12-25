@@ -10,7 +10,8 @@ import (
 	amqp "github.com/rabbitmq/amqp091-go"
 	"github.com/snipep/go-micro/listener-service/event"
 )
-func main()  {
+
+func main() {
 	//try to connect to rabbitMQ
 	rabbitConn, err := connect()
 	if err != nil {
@@ -43,7 +44,7 @@ func connect() (*amqp.Connection, error) {
 
 	//don't continue until rabbit is ready
 	for {
-		c, err := amqp.Dial("amqp://guest:guest@rabbitmq")
+		c, err := amqp.Dial(os.Getenv("RABBITMQ_URL"))
 		if err != nil {
 			fmt.Println("RabbitMQ not ready, retrying...")
 			counts++

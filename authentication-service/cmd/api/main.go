@@ -8,9 +8,8 @@ import (
 	"os"
 	"time"
 
-	_ "github.com/jackc/pgconn"
-	_ "github.com/jackc/pgx/v4"
-	_ "github.com/jackc/pgx/v4/stdlib"
+	_ "github.com/jackc/pgx/v5"
+	_ "github.com/jackc/pgx/v5/stdlib"
 	"github.com/snipep/authentication-service/data"
 )
 
@@ -20,8 +19,8 @@ var counts int64
 
 // Config holds the application's configuration, including database and models
 type Config struct {
-	DB     	*sql.DB
-	Models 	data.Models
+	DB     *sql.DB
+	Models data.Models
 }
 
 func main() {

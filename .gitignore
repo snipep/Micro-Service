@@ -24,3 +24,8 @@ node_modules/
 *.o
 *.a
 *.so
+
+.DS_Store
+db-data/
+/front-end/web
+/*-service/api

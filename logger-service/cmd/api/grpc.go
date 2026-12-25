@@ -16,7 +16,7 @@ type LogServer struct {
 	Models data.Models
 }
 
-func (l *LogServer) WriteLog(ctx context.Context, req *logs.LogRequest) (* logs.LogResponse, error) {
+func (l *LogServer) WriteLog(ctx context.Context, req *logs.LogRequest) (*logs.LogResponse, error) {
 	input := req.GetLogEntry()
 
 	//write the log
@@ -47,7 +47,7 @@ func (app *Config) gRPCListen() {
 	}
 
 	s := grpc.NewServer()
-	logs.RegisterLogServiceServer(s,  &LogServer{Models: app.Models})
+	logs.RegisterLogServiceServer(s, &LogServer{Models: app.Models})
 
 	log.Printf("gRPC Server started on port %s", gRpcPort)
 	if err := s.Serve(lis); err != nil {

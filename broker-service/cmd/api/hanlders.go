@@ -16,10 +16,10 @@ import (
 )
 
 type RequestPayload struct {
-	Action 	string      `json:"action"`
-	Auth   	AuthPayload `json:"auth,omitempty"`
-	Log    	LogPayload  `json:"log,omitempty"`
-	Mail 	MailPayLoad `json:"mail,omitempty"`
+	Action string      `json:"action"`
+	Auth   AuthPayload `json:"auth,omitempty"`
+	Log    LogPayload  `json:"log,omitempty"`
+	Mail   MailPayLoad `json:"mail,omitempty"`
 }
 
 type AuthPayload struct {
@@ -64,7 +64,7 @@ func (app *Config) HandleSubmission(w http.ResponseWriter, r *http.Request) {
 	case "log":
 		// app.logItem(w, requestPayload.Log)   			//logging via http
 		// app.logEventViaRabbit(w, requestPayload.Log)		//logging via RabbitMQ
-		app.LogItemViaRPC(w, requestPayload.Log)			//logging via RPC
+		app.LogItemViaRPC(w, requestPayload.Log) //logging via RPC
 	case "mail":
 		app.sendMail(w, requestPayload.Mail)
 	default:
@@ -158,7 +158,7 @@ func (app *Config) authenticate(w http.ResponseWriter, a AuthPayload) {
 	app.writeJSON(w, http.StatusAccepted, payload)
 }
 
-func (app *Config) sendMail(w http.ResponseWriter, msg MailPayLoad)  {
+func (app *Config) sendMail(w http.ResponseWriter, msg MailPayLoad) {
 	jsonData, _ := json.MarshalIndent(msg, "", "\t")
 
 	//call the mail service
@@ -166,7 +166,7 @@ func (app *Config) sendMail(w http.ResponseWriter, msg MailPayLoad)  {
 
 	// post to mail service
 	request, err := http.NewRequest("POST", mailServiceURL, bytes.NewBuffer(jsonData))
-	if err != nil{
+	if err != nil {
 		app.errorJSON(w, err)
 		return
 	}
@@ -175,7 +175,7 @@ func (app *Config) sendMail(w http.ResponseWriter, msg MailPayLoad)  {
 
 	client := &http.Client{}
 	response, err := client.Do(request)
-	if err != nil{
+	if err != nil {
 		app.errorJSON(w, err)
 		return
 	}
@@ -184,7 +184,7 @@ func (app *Config) sendMail(w http.ResponseWriter, msg MailPayLoad)  {
 	//make sure we get back the right status code
 	if response.StatusCode != http.StatusAccepted {
 		app.errorJSON(w, errors.New("error calling mail service"))
-		return 
+		return
 	}
 
 	var payload jsonResponse
@@ -227,12 +227,12 @@ func (app *Config) pushToQueue(name, msg string) error {
 	return nil
 }
 
-type RPCPayload struct{
+type RPCPayload struct {
 	Name string
 	Data string
 }
 
-func (app *Config) LogItemViaRPC(w http.ResponseWriter, l LogPayload)  {
+func (app *Config) LogItemViaRPC(w http.ResponseWriter, l LogPayload) {
 	client, err := rpc.Dial("tcp", "logger-service:5001")
 	if err != nil {
 		app.errorJSON(w, err)
@@ -250,10 +250,10 @@ func (app *Config) LogItemViaRPC(w http.ResponseWriter, l LogPayload)  {
 	if err != nil {
 		app.errorJSON(w, err)
 		return
-	}	
+	}
 
 	payload := jsonResponse{
-		Error: false,
+		Error:   false,
 		Message: result,
 	}
 	app.writeJSON(w, http.StatusAccepted, payload)
@@ -269,7 +269,7 @@ func (app *Config) LogViaGRPC(w http.ResponseWriter, r *http.Request) {
 	}
 
 	conn, err := grpc.Dial("logger-service:50001", grpc.WithTransportCredentials(insecure.NewCredentials()), grpc.WithBlock())
-	if err != nil{
+	if err != nil {
 		app.errorJSON(w, err)
 		return
 	}
@@ -278,7 +278,7 @@ func (app *Config) LogViaGRPC(w http.ResponseWriter, r *http.Request) {
 	c := logs.NewLogServiceClient(conn)
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
 	defer cancel()
-	
+
 	_, err = c.WriteLog(ctx, &logs.LogRequest{
 		LogEntry: &logs.Log{
 			Name: requestPayload.Log.Name,
@@ -289,7 +289,7 @@ func (app *Config) LogViaGRPC(w http.ResponseWriter, r *http.Request) {
 		app.errorJSON(w, err)
 		return
 	}
-	
+
 	var payload jsonResponse
 	payload.Error = false
 	payload.Message = "logged"
